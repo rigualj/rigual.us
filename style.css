@@ -208,6 +208,45 @@ button {
   }
 }
 
+.hero-intro-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.avatar-slot {
+  position: relative;
+  flex: none;
+  width: 66px;
+  height: 66px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #161c28 0%, #035a8c 100%);
+  border: 2px solid var(--accent-border);
+  box-shadow: 0 6px 18px rgba(2, 117, 184, 0.16);
+  color: #f4f4f5;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.avatar-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-intro-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
 .role-kicker {
   display: inline-flex;
   align-items: center;
@@ -219,7 +258,72 @@ button {
   border: 1px solid var(--accent-border);
   padding: 4px 12px;
   border-radius: 999px;
-  margin-bottom: 16px;
+}
+
+.team-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.team-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  margin: 0 0 10px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.teammate-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.teammate-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.09);
+  transform: translateY(-1px);
+}
+
+.teammate-card strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.94rem;
+}
+
+.teammate-card span {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.81rem;
+}
+
+.teammate-url {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #38bdf8;
+  white-space: nowrap;
 }
 
 .status-dot {
