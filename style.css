@@ -862,6 +862,63 @@ button {
   text-underline-offset: 3px;
 }
 
+.domains-strip {
+  margin-top: 18px;
+  padding: 20px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.domains-strip-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.domains-strip-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.domains-strip-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.domain-pill {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+a.domain-pill {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+a.domain-pill:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Off the Clock & Contact */
 .three-col {
   display: grid;
