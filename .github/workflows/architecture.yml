@@ -13,6 +13,9 @@ on:
       - "architecture/**"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   driftwood:
     runs-on: ubuntu-latest
@@ -28,12 +31,12 @@ jobs:
       - name: Validate every architecture.yaml model
         run: |
           for f in architecture-src/*/architecture.yaml; do
-            npx -y @brignano/driftwood validate "$f" --json
+            npx -y @brignano/driftwood@0.22.0 validate "$f" --json
           done
 
       - name: Rebuild public Driftwood site to verify output
         run: |
-          npx -y @brignano/driftwood scan architecture-src \
+          npx -y @brignano/driftwood@0.22.0 scan architecture-src \
             --site \
             --public \
             --group-by tag:audience \

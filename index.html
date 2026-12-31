@@ -6,6 +6,8 @@
   <title>Jon Rigual — Senior Staff Platform Engineer, SRE &amp; Chippewa Valley Builder</title>
   <meta name="description" content="Jon Rigual — Senior Staff Platform Engineer at The Hartford building and supporting ATLAS. Senior SRE resiliency, global cloud engineering at Jamf, Chippewa Valley Forward Deployed Engineering, Motoreau, The Photeau Guy, FrameFit, and TagTeam.">
   <link rel="canonical" href="https://rigual.us/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta property="og:title" content="Jon Rigual — Senior Staff Platform Engineer, SRE &amp; Builder">
   <meta property="og:description" content="Senior Staff Platform Engineer at The Hartford (ATLAS), Senior SRE resiliency, Chippewa Valley roots to enterprise tech, plus Motoreau, The Photeau Guy, FrameFit, TagTeam, and Forward Deployed Engineering.">
   <meta property="og:type" content="website">
@@ -54,13 +56,7 @@
     ]
   }
   </script>
-  <script>
-    (function () {
-      var saved = localStorage.getItem("rigual-theme") || "system";
-      var dark = saved === "dark" || (saved === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      if (dark) document.documentElement.setAttribute("data-theme", "dark");
-    })();
-  </script>
+  <script src="./theme-init.js"></script>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -500,55 +496,7 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      // Theme toggle (Light / Dark / Auto)
-      var btns = document.querySelectorAll("[data-theme-choice]");
-      var mq = window.matchMedia("(prefers-color-scheme: dark)");
-
-      function applyTheme(choice) {
-        localStorage.setItem("rigual-theme", choice);
-        var dark = choice === "dark" || (choice === "system" && mq.matches);
-        if (dark) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        } else {
-          document.documentElement.removeAttribute("data-theme");
-        }
-        btns.forEach(function (b) {
-          b.classList.toggle("is-active", b.getAttribute("data-theme-choice") === choice);
-        });
-      }
-
-      var initial = localStorage.getItem("rigual-theme") || "system";
-      applyTheme(initial);
-
-      btns.forEach(function (b) {
-        b.addEventListener("click", function () {
-          applyTheme(b.getAttribute("data-theme-choice"));
-        });
-      });
-
-      mq.addEventListener("change", function () {
-        if ((localStorage.getItem("rigual-theme") || "system") === "system") {
-          applyTheme("system");
-        }
-      });
-
-      // Project category filters
-      var pills = document.querySelectorAll("[data-proj-filter]");
-      var cards = document.querySelectorAll("[data-proj-cat]");
-      pills.forEach(function (pill) {
-        pill.addEventListener("click", function () {
-          var target = pill.getAttribute("data-proj-filter");
-          pills.forEach(function (p) { p.classList.toggle("is-active", p === pill); });
-          cards.forEach(function (card) {
-            var cat = card.getAttribute("data-proj-cat");
-            card.hidden = target !== "all" && cat !== target;
-          });
-        });
-      });
-    })();
-  </script>
+  <script src="./app.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7204f3f0062e4c12b79695e93cdf9b7f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
