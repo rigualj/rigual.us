@@ -742,6 +742,35 @@ button {
 }
 
 /* Projects Grid */
+.kiss-callout {
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border-left: 3px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kiss-tag {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.kiss-callout p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.kiss-callout strong {
+  color: var(--text);
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;

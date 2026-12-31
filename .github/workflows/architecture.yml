@@ -39,7 +39,7 @@ jobs:
             --group-by tag:audience \
             --title "rigual.us — Architecture" \
             --headline "How everything I build fits together." \
-            --intro "Live architecture map of Jon Rigual's public sites, macOS & iOS apps, and publishing pipelines." \
+            --intro "Simple by design (KISS): zero-dependency static sites, 100% local macOS & iOS apps, and no backend where a file will do." \
             --by "Jon Rigual" \
             --by-url "https://rigual.us/" \
             --base-url "https://rigual.us/architecture" \
