@@ -1,0 +1,63 @@
+version: 1
+name: framefit
+tags:
+  audience: macOS Photography Tools
+entities:
+  - id: framefit-app
+    kind: compute
+    name: FrameFit macOS App & CLI (Swift)
+    group: Local Desktop
+    level: container
+  - id: framefit-vimage
+    kind: function
+    name: Accelerate / vImage Lanczos5 Engine
+    group: Local Image Pipeline
+    level: container
+  - id: framefit-framing
+    kind: function
+    name: CoreGraphics Mats & Carousel Splitter
+    group: Local Image Pipeline
+    level: container
+  - id: framefit-metadata
+    kind: firewall
+    name: ImageIO EXIF/GPS Privacy Stripper
+    group: Local Image Pipeline
+    level: container
+  - id: framefit-share
+    kind: service
+    name: Apple Photos & AirDrop Export
+    group: Output
+    level: container
+edges:
+  - from: framefit-app
+    to: framefit-vimage
+    label: linear-light resize
+  - from: framefit-vimage
+    to: framefit-framing
+    label: "aspect presets & splits"
+  - from: framefit-framing
+    to: framefit-metadata
+    label: "strip GPS, keep copyright"
+  - from: framefit-metadata
+    to: framefit-share
+    label: save or AirDrop
+flows:
+  - id: carousel-export
+    name: Export a 3-slide seamless Instagram carousel
+    steps:
+      - from: framefit-app
+        to: framefit-vimage
+        label: loads high-res photo
+        say: "Resamples cleanly in 32-bit linear light using Lanczos5"
+      - from: framefit-vimage
+        to: framefit-framing
+        label: "adds EXIF mat & splits"
+        say: "Applies gallery border and slices into seamless 4:5 carousel panels"
+      - from: framefit-framing
+        to: framefit-metadata
+        label: scrubs private EXIF
+        say: "Strips GPS and camera serials while preserving artist copyright"
+      - from: framefit-metadata
+        to: framefit-share
+        label: AirDrops to iPhone
+        say: "Delivers crisp slides straight to phone with zero cloud uploads"

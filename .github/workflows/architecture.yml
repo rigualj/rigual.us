@@ -1,0 +1,48 @@
+name: Validate & Build Driftwood Architecture
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "architecture-src/**"
+      - "architecture/**"
+      - ".github/workflows/architecture.yml"
+  pull_request:
+    paths:
+      - "architecture-src/**"
+      - "architecture/**"
+  workflow_dispatch:
+
+jobs:
+  driftwood:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate every architecture.yaml model
+        run: |
+          for f in architecture-src/*/architecture.yaml; do
+            npx -y @brignano/driftwood validate "$f" --json
+          done
+
+      - name: Rebuild public Driftwood site to verify output
+        run: |
+          npx -y @brignano/driftwood scan architecture-src \
+            --site \
+            --public \
+            --group-by tag:audience \
+            --title "rigual.us — Architecture" \
+            --headline "How everything I build fits together." \
+            --intro "Live architecture map of Jon Rigual's public sites, macOS & iOS apps, and publishing pipelines." \
+            --by "Jon Rigual" \
+            --by-url "https://rigual.us/" \
+            --base-url "https://rigual.us/architecture" \
+            --out-dir /tmp/architecture-check \
+            --no-open \
+            --json

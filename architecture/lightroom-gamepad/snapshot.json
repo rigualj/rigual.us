@@ -1,0 +1,162 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "lightroom-gamepad",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-31T15:34:38.696Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:architecture.yaml",
+        "kind": "declarative",
+        "entities": 4,
+        "edges": 3
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "lightroom-gamepad",
+      "entities": [
+        {
+          "id": "lrg-accessibility",
+          "kind": "api",
+          "name": "macOS CGEvent Accessibility Bridge",
+          "group": "Local Desktop",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "lrg-controller",
+          "kind": "user",
+          "name": "Xbox / PS5 DualSense Controller",
+          "group": "Input",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "lrg-lightroom",
+          "kind": "service",
+          "name": "Adobe Lightroom Classic",
+          "group": "Culling Target",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "lrg-menubar",
+          "kind": "compute",
+          "name": "Lightroom Gamepad Menu Bar App",
+          "group": "Local Desktop",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        }
+      ],
+      "edges": [
+        {
+          "from": "lrg-accessibility",
+          "to": "lrg-lightroom",
+          "kind": "depends-on",
+          "label": "pick / reject / star keys"
+        },
+        {
+          "from": "lrg-controller",
+          "to": "lrg-menubar",
+          "kind": "depends-on",
+          "label": "GameController framework"
+        },
+        {
+          "from": "lrg-menubar",
+          "to": "lrg-accessibility",
+          "kind": "depends-on",
+          "label": "mapped button actions"
+        }
+      ],
+      "views": [],
+      "flows": [
+        {
+          "id": "cull-session",
+          "name": "Cull a shoot with a game controller",
+          "steps": [
+            {
+              "from": "lrg-controller",
+              "to": "lrg-menubar",
+              "label": "button press",
+              "say": "Native Apple GameController framework captures thumbstick and triggers"
+            },
+            {
+              "from": "lrg-menubar",
+              "to": "lrg-accessibility",
+              "label": "translates shortcut",
+              "say": "Maps controller inputs to pick, reject, star, and advance commands"
+            },
+            {
+              "from": "lrg-accessibility",
+              "to": "lrg-lightroom",
+              "label": "sends CGEvent",
+              "say": "Drives Adobe Lightroom Classic hands-free at full speed"
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "diagrams": [
+    {
+      "title": "lightroom-gamepad",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "Cull a shoot with a game controller",
+      "file": "diagram-request-cull-session.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "lrg-controller",
+            "to": "lrg-menubar",
+            "via": "request",
+            "label": "button press",
+            "say": "Native Apple GameController framework captures thumbstick and triggers"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "lrg-menubar",
+            "to": "lrg-accessibility",
+            "via": "request",
+            "label": "translates shortcut",
+            "say": "Maps controller inputs to pick, reject, star, and advance commands"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "lrg-accessibility",
+            "to": "lrg-lightroom",
+            "via": "request",
+            "label": "sends CGEvent",
+            "say": "Drives Adobe Lightroom Classic hands-free at full speed"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "cull-session"
+    }
+  ]
+}

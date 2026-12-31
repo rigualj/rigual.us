@@ -1,0 +1,67 @@
+version: 1
+name: rigual-us
+tags:
+  audience: Web & Local Ventures
+entities:
+  - id: rigual-dns
+    kind: dns
+    name: GoDaddy DNS (rigual.us)
+    group: Edge
+    level: container
+    flow:
+      entry:
+        from: internet
+        note: https://rigual.us
+  - id: rigual-pages
+    kind: cdn
+    name: GitHub Pages (rigual.us)
+    group: Edge
+    level: container
+  - id: rigual-analytics
+    kind: monitoring
+    name: Cloudflare Web Analytics
+    group: Edge
+    level: container
+  - id: rigual-driftwood
+    kind: function
+    name: Driftwood Architecture Builder
+    group: Docs & Maps
+    level: container
+  - id: rigual-archsite
+    kind: storage
+    name: Live Map (/architecture/)
+    group: Docs & Maps
+    level: container
+  - id: rigual-wiscars
+    kind: cdn
+    name: Parked Domain Showcase (wiscars.in)
+    group: Domains
+    level: container
+edges:
+  - from: rigual-dns
+    to: rigual-pages
+    label: HTTPS
+  - from: rigual-pages
+    to: rigual-analytics
+    label: beacon
+  - from: rigual-driftwood
+    to: rigual-archsite
+    label: compiles static site
+  - from: rigual-archsite
+    to: rigual-pages
+    label: served at /architecture/
+  - from: rigual-pages
+    to: rigual-wiscars
+    label: domain portfolio link
+flows:
+  - id: explore-architecture
+    name: A visitor explores the live architecture map
+    steps:
+      - from: rigual-dns
+        to: rigual-pages
+        label: visits rigual.us
+        say: "Visitor lands on Jon's engineering profile and projects grid"
+      - from: rigual-pages
+        to: rigual-archsite
+        label: opens /architecture/
+        say: "Interactive Driftwood map displays every public project and data flow"

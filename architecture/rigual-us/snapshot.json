@@ -1,0 +1,209 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "rigual-us",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-31T15:34:38.696Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:architecture.yaml",
+        "kind": "declarative",
+        "entities": 6,
+        "edges": 5
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "rigual-us",
+      "entities": [
+        {
+          "id": "rigual-analytics",
+          "kind": "monitoring",
+          "name": "Cloudflare Web Analytics",
+          "group": "Edge",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-archsite",
+          "kind": "storage",
+          "name": "Live Map (/architecture/)",
+          "group": "Docs & Maps",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-dns",
+          "kind": "dns",
+          "name": "GoDaddy DNS (rigual.us)",
+          "group": "Edge",
+          "source": "model:architecture.yaml",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "https://rigual.us"
+            }
+          }
+        },
+        {
+          "id": "rigual-driftwood",
+          "kind": "function",
+          "name": "Driftwood Architecture Builder",
+          "group": "Docs & Maps",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-pages",
+          "kind": "cdn",
+          "name": "GitHub Pages (rigual.us)",
+          "group": "Edge",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-wiscars",
+          "kind": "cdn",
+          "name": "Parked Domain Showcase",
+          "group": "Domains",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        }
+      ],
+      "edges": [
+        {
+          "from": "rigual-archsite",
+          "to": "rigual-pages",
+          "kind": "depends-on",
+          "label": "served at /architecture/"
+        },
+        {
+          "from": "rigual-dns",
+          "to": "rigual-pages",
+          "kind": "depends-on",
+          "label": "HTTPS"
+        },
+        {
+          "from": "rigual-driftwood",
+          "to": "rigual-archsite",
+          "kind": "depends-on",
+          "label": "compiles static site"
+        },
+        {
+          "from": "rigual-pages",
+          "to": "rigual-analytics",
+          "kind": "depends-on",
+          "label": "beacon"
+        },
+        {
+          "from": "rigual-pages",
+          "to": "rigual-wiscars",
+          "kind": "depends-on",
+          "label": "domain portfolio link"
+        }
+      ],
+      "views": [],
+      "flows": [
+        {
+          "id": "explore-architecture",
+          "name": "A visitor explores the live architecture map",
+          "steps": [
+            {
+              "from": "rigual-dns",
+              "to": "rigual-pages",
+              "label": "visits rigual.us",
+              "say": "Visitor lands on Jon's engineering profile and projects grid"
+            },
+            {
+              "from": "rigual-pages",
+              "to": "rigual-archsite",
+              "label": "opens /architecture/",
+              "say": "Interactive Driftwood map displays every public project and data flow"
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "diagrams": [
+    {
+      "title": "Request flow",
+      "file": "diagram-flow.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "flow:internet",
+            "to": "rigual-dns",
+            "via": "entry",
+            "label": "https://rigual.us"
+          }
+        ],
+        "ends": [],
+        "source": "your infrastructure code"
+      }
+    },
+    {
+      "title": "rigual-us",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "Every resource",
+      "file": "diagram-all.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "full"
+    },
+    {
+      "title": "A visitor explores the live architecture map",
+      "file": "diagram-request-explore-architecture.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "rigual-dns",
+            "to": "rigual-pages",
+            "via": "request",
+            "label": "visits rigual.us",
+            "say": "Visitor lands on Jon's engineering profile and projects grid"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "rigual-pages",
+            "to": "rigual-archsite",
+            "via": "request",
+            "label": "opens /architecture/",
+            "say": "Interactive Driftwood map displays every public project and data flow"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "explore-architecture"
+    }
+  ]
+}

@@ -1,0 +1,1511 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "rigual.us — Architecture",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-31T15:34:38.696Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:framefit/architecture.yaml",
+        "kind": "declarative",
+        "entities": 5,
+        "edges": 4
+      },
+      {
+        "provider": "model:kokoro-companion/architecture.yaml",
+        "kind": "declarative",
+        "entities": 3,
+        "edges": 3
+      },
+      {
+        "provider": "model:lightroom-gamepad/architecture.yaml",
+        "kind": "declarative",
+        "entities": 4,
+        "edges": 3
+      },
+      {
+        "provider": "model:motoreau/architecture.yaml",
+        "kind": "declarative",
+        "entities": 9,
+        "edges": 9
+      },
+      {
+        "provider": "model:rigual-us/architecture.yaml",
+        "kind": "declarative",
+        "entities": 6,
+        "edges": 5
+      },
+      {
+        "provider": "model:tagteam/architecture.yaml",
+        "kind": "declarative",
+        "entities": 6,
+        "edges": 5
+      },
+      {
+        "provider": "model:thephoteauguy/architecture.yaml",
+        "kind": "declarative",
+        "entities": 6,
+        "edges": 5
+      },
+      {
+        "provider": "model:wordlefriends/architecture.yaml",
+        "kind": "declarative",
+        "entities": 4,
+        "edges": 3
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "architecture-src",
+      "entities": [
+        {
+          "id": "framefit-app",
+          "kind": "compute",
+          "name": "FrameFit macOS App & CLI (Swift)",
+          "group": "Local Desktop",
+          "source": "model:framefit/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "framefit-framing",
+          "kind": "function",
+          "name": "CoreGraphics Mats & Carousel Splitter",
+          "group": "Local Image Pipeline",
+          "source": "model:framefit/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "framefit-metadata",
+          "kind": "firewall",
+          "name": "ImageIO EXIF/GPS Privacy Stripper",
+          "group": "Local Image Pipeline",
+          "source": "model:framefit/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "framefit-share",
+          "kind": "service",
+          "name": "Apple Photos & AirDrop Export",
+          "group": "Output",
+          "source": "model:framefit/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "framefit-vimage",
+          "kind": "function",
+          "name": "Accelerate / vImage Lanczos5 Engine",
+          "group": "Local Image Pipeline",
+          "source": "model:framefit/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "kokoro-app",
+          "kind": "compute",
+          "name": "Kokoro Volleyball iOS App (SwiftUI)",
+          "group": "Mobile Client",
+          "source": "model:kokoro-companion/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "kokoro-config",
+          "kind": "cdn",
+          "name": "Remote Config (kokoro-app-config)",
+          "group": "Public Config",
+          "source": "model:kokoro-companion/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "kokoro-sheets",
+          "kind": "database",
+          "name": "Seasonal Tournament Schedules",
+          "group": "Data Source",
+          "source": "model:kokoro-companion/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "lrg-accessibility",
+          "kind": "api",
+          "name": "macOS CGEvent Accessibility Bridge",
+          "group": "Local Desktop",
+          "source": "model:lightroom-gamepad/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "lrg-controller",
+          "kind": "user",
+          "name": "Xbox / PS5 DualSense Controller",
+          "group": "Input",
+          "source": "model:lightroom-gamepad/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "lrg-lightroom",
+          "kind": "service",
+          "name": "Adobe Lightroom Classic",
+          "group": "Culling Target",
+          "source": "model:lightroom-gamepad/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "lrg-menubar",
+          "kind": "compute",
+          "name": "Lightroom Gamepad Menu Bar App",
+          "group": "Local Desktop",
+          "source": "model:lightroom-gamepad/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "motoreau-analytics",
+          "kind": "monitoring",
+          "name": "Cloudflare Web Analytics",
+          "group": "Edge",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "motoreau-ci",
+          "kind": "firewall",
+          "name": "GitHub Actions CI (20 tests)",
+          "group": "Publishing Pipeline",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "motoreau-data",
+          "kind": "storage",
+          "name": "Listing Data & EXIF-Free Photos",
+          "group": "Publishing Pipeline",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "motoreau-dns",
+          "kind": "dns",
+          "name": "GoDaddy DNS (motoreau.com)",
+          "group": "Edge",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "https://motoreau.com"
+            }
+          }
+        },
+        {
+          "id": "motoreau-generator",
+          "kind": "function",
+          "name": "Static Builder (build.py + sips)",
+          "group": "Publishing Pipeline",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "motoreau-inquiries",
+          "kind": "email",
+          "name": "Inquiry Screening (sales)",
+          "group": "Marketplace Sync",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "motoreau-marketplace",
+          "kind": "service",
+          "name": "Facebook Marketplace",
+          "group": "Marketplace Sync",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "motoreau-pages",
+          "kind": "cdn",
+          "name": "GitHub Pages (motoreau.com)",
+          "group": "Edge",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "motoreau-willaim",
+          "kind": "api",
+          "name": "WillAIm Listing Contract (JSON-LD)",
+          "group": "Marketplace Sync",
+          "source": "model:motoreau/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-catalog",
+          "kind": "storage",
+          "name": "Sony E-Mount Catalog (gear.json)",
+          "group": "Publishing",
+          "source": "model:thephoteauguy/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-dns",
+          "kind": "dns",
+          "name": "GoDaddy DNS (thephoteauguy.com)",
+          "group": "Edge",
+          "source": "model:thephoteauguy/architecture.yaml",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "https://thephoteauguy.com"
+            }
+          }
+        },
+        {
+          "id": "photeau-generator",
+          "kind": "function",
+          "name": "Static Builder (build.py + sips)",
+          "group": "Publishing",
+          "source": "model:thephoteauguy/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-pages",
+          "kind": "cdn",
+          "name": "GitHub Pages (thephoteauguy.com)",
+          "group": "Edge",
+          "source": "model:thephoteauguy/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-releases",
+          "kind": "storage",
+          "name": "GitHub Releases (macOS DMGs)",
+          "group": "App Distribution",
+          "source": "model:thephoteauguy/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-rentals",
+          "kind": "email",
+          "name": "Local Rental & 1:1 Shoot Inquiries",
+          "group": "Inquiries",
+          "source": "model:thephoteauguy/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-analytics",
+          "kind": "monitoring",
+          "name": "Cloudflare Web Analytics",
+          "group": "Edge",
+          "source": "model:rigual-us/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-archsite",
+          "kind": "storage",
+          "name": "Live Map (/architecture/)",
+          "group": "Docs & Maps",
+          "source": "model:rigual-us/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-dns",
+          "kind": "dns",
+          "name": "GoDaddy DNS (rigual.us)",
+          "group": "Edge",
+          "source": "model:rigual-us/architecture.yaml",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "https://rigual.us"
+            }
+          }
+        },
+        {
+          "id": "rigual-driftwood",
+          "kind": "function",
+          "name": "Driftwood Architecture Builder",
+          "group": "Docs & Maps",
+          "source": "model:rigual-us/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-pages",
+          "kind": "cdn",
+          "name": "GitHub Pages (rigual.us)",
+          "group": "Edge",
+          "source": "model:rigual-us/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "rigual-wiscars",
+          "kind": "cdn",
+          "name": "Parked Domain Showcase",
+          "group": "Domains",
+          "source": "model:rigual-us/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "tagteam-apfs",
+          "kind": "storage",
+          "name": "Safe APFS Clone Folder Sorter",
+          "group": "Non-Destructive Output",
+          "source": "model:tagteam/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "tagteam-app",
+          "kind": "compute",
+          "name": "TagTeam Darkroom App & CLI (Swift)",
+          "group": "Local Desktop",
+          "source": "model:tagteam/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "tagteam-burstsync",
+          "kind": "function",
+          "name": "EXIF Burst Sequence Sync",
+          "group": "Detection Pipeline",
+          "source": "model:tagteam/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "tagteam-colorfilter",
+          "kind": "function",
+          "name": "CIE Lab Team & Libero Color Filter",
+          "group": "Detection Pipeline",
+          "source": "model:tagteam/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "tagteam-iptc",
+          "kind": "storage",
+          "name": "Lossless IPTC/EXIF & XMP Writer",
+          "group": "Non-Destructive Output",
+          "source": "model:tagteam/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "tagteam-vision",
+          "kind": "function",
+          "name": "Apple Vision Body-Pose & Jersey OCR",
+          "group": "Detection Pipeline",
+          "source": "model:tagteam/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "wordle-app",
+          "kind": "compute",
+          "name": "WordleFriends iOS App (SwiftUI)",
+          "group": "On-Device",
+          "source": "model:wordlefriends/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "wordle-seed",
+          "kind": "function",
+          "name": "Deterministic Daily Seed Engine",
+          "group": "On-Device",
+          "source": "model:wordlefriends/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "wordle-share",
+          "kind": "messaging",
+          "name": "iOS Share Sheet / Messages",
+          "group": "Social",
+          "source": "model:wordlefriends/architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "wordle-store",
+          "kind": "database",
+          "name": "Local Device Storage",
+          "group": "On-Device",
+          "source": "model:wordlefriends/architecture.yaml",
+          "level": "container"
+        }
+      ],
+      "edges": [
+        {
+          "from": "framefit-app",
+          "to": "framefit-vimage",
+          "kind": "depends-on",
+          "label": "linear-light resize"
+        },
+        {
+          "from": "framefit-framing",
+          "to": "framefit-metadata",
+          "kind": "depends-on",
+          "label": "strip GPS, keep copyright"
+        },
+        {
+          "from": "framefit-metadata",
+          "to": "framefit-share",
+          "kind": "depends-on",
+          "label": "save or AirDrop"
+        },
+        {
+          "from": "framefit-vimage",
+          "to": "framefit-framing",
+          "kind": "depends-on",
+          "label": "aspect presets & splits"
+        },
+        {
+          "from": "kokoro-app",
+          "to": "kokoro-config",
+          "kind": "depends-on",
+          "label": "fetches seasonal IDs"
+        },
+        {
+          "from": "kokoro-app",
+          "to": "kokoro-sheets",
+          "kind": "depends-on",
+          "label": "reads schedules"
+        },
+        {
+          "from": "kokoro-config",
+          "to": "kokoro-sheets",
+          "kind": "depends-on",
+          "label": "points to live season"
+        },
+        {
+          "from": "lrg-accessibility",
+          "to": "lrg-lightroom",
+          "kind": "depends-on",
+          "label": "pick / reject / star keys"
+        },
+        {
+          "from": "lrg-controller",
+          "to": "lrg-menubar",
+          "kind": "depends-on",
+          "label": "GameController framework"
+        },
+        {
+          "from": "lrg-menubar",
+          "to": "lrg-accessibility",
+          "kind": "depends-on",
+          "label": "mapped button actions"
+        },
+        {
+          "from": "motoreau-ci",
+          "to": "motoreau-pages",
+          "kind": "depends-on",
+          "label": "verified deploy"
+        },
+        {
+          "from": "motoreau-data",
+          "to": "motoreau-generator",
+          "kind": "depends-on",
+          "label": "listing & item JSON"
+        },
+        {
+          "from": "motoreau-dns",
+          "to": "motoreau-pages",
+          "kind": "depends-on",
+          "label": "HTTPS"
+        },
+        {
+          "from": "motoreau-generator",
+          "to": "motoreau-ci",
+          "kind": "depends-on",
+          "label": "docs/ output"
+        },
+        {
+          "from": "motoreau-marketplace",
+          "to": "motoreau-inquiries",
+          "kind": "depends-on",
+          "label": "screened leads"
+        },
+        {
+          "from": "motoreau-pages",
+          "to": "motoreau-analytics",
+          "kind": "depends-on",
+          "label": "beacon"
+        },
+        {
+          "from": "motoreau-pages",
+          "to": "motoreau-inquiries",
+          "kind": "depends-on",
+          "label": "buyer inquiries"
+        },
+        {
+          "from": "motoreau-pages",
+          "to": "motoreau-willaim",
+          "kind": "depends-on",
+          "label": "JSON-LD + motoreau-listing"
+        },
+        {
+          "from": "motoreau-willaim",
+          "to": "motoreau-marketplace",
+          "kind": "depends-on",
+          "label": "approval-gated sync"
+        },
+        {
+          "from": "photeau-catalog",
+          "to": "photeau-generator",
+          "kind": "depends-on",
+          "label": "lens specs & photos"
+        },
+        {
+          "from": "photeau-dns",
+          "to": "photeau-pages",
+          "kind": "depends-on",
+          "label": "HTTPS"
+        },
+        {
+          "from": "photeau-generator",
+          "to": "photeau-pages",
+          "kind": "depends-on",
+          "label": "/, /rentals/, /framefit/, /tagteam/"
+        },
+        {
+          "from": "photeau-pages",
+          "to": "photeau-releases",
+          "kind": "depends-on",
+          "label": "DMG downloads"
+        },
+        {
+          "from": "photeau-pages",
+          "to": "photeau-rentals",
+          "kind": "depends-on",
+          "label": "availability requests"
+        },
+        {
+          "from": "rigual-archsite",
+          "to": "rigual-pages",
+          "kind": "depends-on",
+          "label": "served at /architecture/"
+        },
+        {
+          "from": "rigual-dns",
+          "to": "rigual-pages",
+          "kind": "depends-on",
+          "label": "HTTPS"
+        },
+        {
+          "from": "rigual-driftwood",
+          "to": "rigual-archsite",
+          "kind": "depends-on",
+          "label": "compiles static site"
+        },
+        {
+          "from": "rigual-pages",
+          "to": "rigual-analytics",
+          "kind": "depends-on",
+          "label": "beacon"
+        },
+        {
+          "from": "rigual-pages",
+          "to": "rigual-wiscars",
+          "kind": "depends-on",
+          "label": "domain portfolio link"
+        },
+        {
+          "from": "tagteam-apfs",
+          "to": "tagteam-iptc",
+          "kind": "depends-on",
+          "label": "lossless keywords"
+        },
+        {
+          "from": "tagteam-app",
+          "to": "tagteam-vision",
+          "kind": "depends-on",
+          "label": "~0.35s/photo local scan"
+        },
+        {
+          "from": "tagteam-burstsync",
+          "to": "tagteam-apfs",
+          "kind": "depends-on",
+          "label": "jersey_XX/ folders"
+        },
+        {
+          "from": "tagteam-colorfilter",
+          "to": "tagteam-burstsync",
+          "kind": "depends-on",
+          "label": "timestamp & torso overlap"
+        },
+        {
+          "from": "tagteam-vision",
+          "to": "tagteam-colorfilter",
+          "kind": "depends-on",
+          "label": "up to 6 jersey colors"
+        },
+        {
+          "from": "wordle-app",
+          "to": "wordle-seed",
+          "kind": "depends-on",
+          "label": "daily word index"
+        },
+        {
+          "from": "wordle-app",
+          "to": "wordle-share",
+          "kind": "depends-on",
+          "label": "emoji result grid"
+        },
+        {
+          "from": "wordle-app",
+          "to": "wordle-store",
+          "kind": "depends-on",
+          "label": "streaks & stats"
+        }
+      ],
+      "views": [],
+      "flows": [
+        {
+          "id": "carousel-export",
+          "name": "Export a 3-slide seamless Instagram carousel",
+          "steps": [
+            {
+              "from": "framefit-app",
+              "to": "framefit-vimage",
+              "label": "loads high-res photo",
+              "say": "Resamples cleanly in 32-bit linear light using Lanczos5"
+            },
+            {
+              "from": "framefit-vimage",
+              "to": "framefit-framing",
+              "label": "adds EXIF mat & splits",
+              "say": "Applies gallery border and slices into seamless 4:5 carousel panels"
+            },
+            {
+              "from": "framefit-framing",
+              "to": "framefit-metadata",
+              "label": "scrubs private EXIF",
+              "say": "Strips GPS and camera serials while preserving artist copyright"
+            },
+            {
+              "from": "framefit-metadata",
+              "to": "framefit-share",
+              "label": "AirDrops to iPhone",
+              "say": "Delivers crisp slides straight to phone with zero cloud uploads"
+            }
+          ]
+        },
+        {
+          "id": "season-refresh",
+          "name": "Load a new volleyball season without an App Store release",
+          "steps": [
+            {
+              "from": "kokoro-app",
+              "to": "kokoro-config",
+              "label": "GET remote config JSON",
+              "say": "Fetches active season pointers from the public GitHub config repo"
+            },
+            {
+              "from": "kokoro-app",
+              "to": "kokoro-sheets",
+              "label": "fetches tournament schedule",
+              "say": "Renders updated schedules and courts immediately for families"
+            }
+          ]
+        },
+        {
+          "id": "cull-session",
+          "name": "Cull a shoot with a game controller",
+          "steps": [
+            {
+              "from": "lrg-controller",
+              "to": "lrg-menubar",
+              "label": "button press",
+              "say": "Native Apple GameController framework captures thumbstick and triggers"
+            },
+            {
+              "from": "lrg-menubar",
+              "to": "lrg-accessibility",
+              "label": "translates shortcut",
+              "say": "Maps controller inputs to pick, reject, star, and advance commands"
+            },
+            {
+              "from": "lrg-accessibility",
+              "to": "lrg-lightroom",
+              "label": "sends CGEvent",
+              "say": "Drives Adobe Lightroom Classic hands-free at full speed"
+            }
+          ]
+        },
+        {
+          "id": "browse-listing",
+          "name": "A buyer browses a Motoreau vehicle listing",
+          "steps": [
+            {
+              "from": "motoreau-dns",
+              "to": "motoreau-pages",
+              "label": "resolves motoreau.com",
+              "say": "Buyer opens a vehicle showcase URL"
+            },
+            {
+              "from": "motoreau-pages",
+              "to": "motoreau-analytics",
+              "label": "cookieless beacon",
+              "say": "Lightweight pageview metric recorded"
+            },
+            {
+              "from": "motoreau-pages",
+              "to": "motoreau-inquiries",
+              "label": "email inquiry",
+              "say": "Serious buyer reaches out for screening"
+            }
+          ]
+        },
+        {
+          "id": "marketplace-sync",
+          "name": "WillAIm cross-posts a listing to Facebook Marketplace",
+          "steps": [
+            {
+              "from": "motoreau-data",
+              "to": "motoreau-generator",
+              "label": "builds static HTML",
+              "say": "Source JSON compiles into canonical page + embedded metadata"
+            },
+            {
+              "from": "motoreau-generator",
+              "to": "motoreau-ci",
+              "label": "runs 20 checks",
+              "say": "CI verifies HTML, JSON-LD, zero EXIF/GPS, and editorial rules"
+            },
+            {
+              "from": "motoreau-ci",
+              "to": "motoreau-pages",
+              "label": "publishes docs/",
+              "say": "Updated page goes live on GitHub Pages"
+            },
+            {
+              "from": "motoreau-pages",
+              "to": "motoreau-willaim",
+              "label": "reads JSON blocks",
+              "say": "Agent reads canonical JSON-LD and #motoreau-listing without scraping"
+            },
+            {
+              "from": "motoreau-willaim",
+              "to": "motoreau-marketplace",
+              "label": "drafts ad for approval",
+              "say": "Owner approves card before Marketplace publish"
+            }
+          ]
+        },
+        {
+          "id": "explore-architecture",
+          "name": "A visitor explores the live architecture map",
+          "steps": [
+            {
+              "from": "rigual-dns",
+              "to": "rigual-pages",
+              "label": "visits rigual.us",
+              "say": "Visitor lands on Jon's engineering profile and projects grid"
+            },
+            {
+              "from": "rigual-pages",
+              "to": "rigual-archsite",
+              "label": "opens /architecture/",
+              "say": "Interactive Driftwood map displays every public project and data flow"
+            }
+          ]
+        },
+        {
+          "id": "sort-tournament",
+          "name": "Sort and tag a volleyball tournament folder locally",
+          "steps": [
+            {
+              "from": "tagteam-app",
+              "to": "tagteam-vision",
+              "label": "scans photo folder",
+              "say": "Hardware-decodes photos and runs local Apple Vision pose + torso OCR"
+            },
+            {
+              "from": "tagteam-vision",
+              "to": "tagteam-colorfilter",
+              "label": "filters opposing jerseys",
+              "say": "Isolates target team and libero jerseys in perceptual CIE Lab space"
+            },
+            {
+              "from": "tagteam-colorfilter",
+              "to": "tagteam-burstsync",
+              "label": "bridges burst frames",
+              "say": "Propagates confirmed jersey numbers across rapid burst captures"
+            },
+            {
+              "from": "tagteam-burstsync",
+              "to": "tagteam-apfs",
+              "label": "clones into jersey_XX/",
+              "say": "Keeps originals untouched with zero extra space for multi-player shots"
+            },
+            {
+              "from": "tagteam-apfs",
+              "to": "tagteam-iptc",
+              "label": "embeds #XX keywords",
+              "say": "Writes lossless IPTC/EXIF tags without re-encoding JPEG pixels"
+            }
+          ]
+        },
+        {
+          "id": "rent-lens",
+          "name": "A local photographer requests a Sony E-Mount lens",
+          "steps": [
+            {
+              "from": "photeau-dns",
+              "to": "photeau-pages",
+              "label": "opens /rentals/",
+              "say": "Visitor browses weekend and weekly local Sony E-Mount rates"
+            },
+            {
+              "from": "photeau-pages",
+              "to": "photeau-rentals",
+              "label": "sends dates",
+              "say": "Photographer emails dates for Eau Claire / Chippewa Falls pickup"
+            }
+          ]
+        },
+        {
+          "id": "download-app",
+          "name": "A photographer downloads FrameFit or TagTeam",
+          "steps": [
+            {
+              "from": "photeau-dns",
+              "to": "photeau-pages",
+              "label": "opens /framefit/ or /tagteam/",
+              "say": "Visitor reviews features, screenshots, and install steps"
+            },
+            {
+              "from": "photeau-pages",
+              "to": "photeau-releases",
+              "label": "fetches Universal DMG",
+              "say": "Downloads open-source macOS 14+ DMG directly from GitHub Releases"
+            }
+          ]
+        },
+        {
+          "id": "daily-puzzle",
+          "name": "Friends play the same daily puzzle with zero server",
+          "steps": [
+            {
+              "from": "wordle-app",
+              "to": "wordle-seed",
+              "label": "computes today's puzzle",
+              "say": "Deterministic date seed ensures every player gets the identical word offline"
+            },
+            {
+              "from": "wordle-app",
+              "to": "wordle-store",
+              "label": "saves streak locally",
+              "say": "Progress stays on-device with no accounts or backend servers"
+            },
+            {
+              "from": "wordle-app",
+              "to": "wordle-share",
+              "label": "shares score card",
+              "say": "Sends spoiler-free emoji grid directly via Messages"
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "diagrams": [
+    {
+      "title": "How it fits together",
+      "file": "diagram-repos.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "members": {
+        "repo:framefit": [
+          "framefit-app",
+          "framefit-framing",
+          "framefit-metadata",
+          "framefit-share",
+          "framefit-vimage"
+        ],
+        "repo:kokoro-companion": [
+          "kokoro-app",
+          "kokoro-config",
+          "kokoro-sheets"
+        ],
+        "repo:lightroom-gamepad": [
+          "lrg-accessibility",
+          "lrg-controller",
+          "lrg-lightroom",
+          "lrg-menubar"
+        ],
+        "repo:motoreau": [
+          "motoreau-analytics",
+          "motoreau-ci",
+          "motoreau-data",
+          "motoreau-dns",
+          "motoreau-generator",
+          "motoreau-inquiries",
+          "motoreau-marketplace",
+          "motoreau-pages",
+          "motoreau-willaim"
+        ],
+        "repo:rigual-us": [
+          "rigual-analytics",
+          "rigual-archsite",
+          "rigual-dns",
+          "rigual-driftwood",
+          "rigual-pages",
+          "rigual-wiscars"
+        ],
+        "repo:tagteam": [
+          "tagteam-apfs",
+          "tagteam-app",
+          "tagteam-burstsync",
+          "tagteam-colorfilter",
+          "tagteam-iptc",
+          "tagteam-vision"
+        ],
+        "repo:thephoteauguy": [
+          "photeau-catalog",
+          "photeau-dns",
+          "photeau-generator",
+          "photeau-pages",
+          "photeau-releases",
+          "photeau-rentals"
+        ],
+        "repo:wordlefriends": [
+          "wordle-app",
+          "wordle-seed",
+          "wordle-share",
+          "wordle-store"
+        ]
+      },
+      "detail": "full",
+      "notes": {
+        "repo:framefit": {
+          "facts": [
+            "1 architecture file"
+          ],
+          "links": [],
+          "href": "framefit/"
+        },
+        "repo:kokoro-companion": {
+          "facts": [
+            "1 architecture file"
+          ],
+          "links": [],
+          "href": "kokoro-companion/"
+        },
+        "repo:lightroom-gamepad": {
+          "facts": [
+            "1 architecture file"
+          ],
+          "links": [],
+          "href": "lightroom-gamepad/"
+        },
+        "repo:motoreau": {
+          "facts": [
+            "1 architecture file",
+            "Public: GoDaddy DNS (motoreau.com)"
+          ],
+          "links": [],
+          "href": "motoreau/"
+        },
+        "repo:rigual-us": {
+          "facts": [
+            "1 architecture file",
+            "Public: GoDaddy DNS (rigual.us)"
+          ],
+          "links": [],
+          "href": "rigual-us/"
+        },
+        "repo:tagteam": {
+          "facts": [
+            "1 architecture file"
+          ],
+          "links": [],
+          "href": "tagteam/"
+        },
+        "repo:thephoteauguy": {
+          "facts": [
+            "1 architecture file",
+            "Public: GoDaddy DNS (thephoteauguy.com)"
+          ],
+          "links": [],
+          "href": "thephoteauguy/"
+        },
+        "repo:wordlefriends": {
+          "facts": [
+            "1 architecture file"
+          ],
+          "links": [],
+          "href": "wordlefriends/"
+        }
+      }
+    },
+    {
+      "title": "Request flow",
+      "file": "diagram-flow.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1a",
+            "path": "",
+            "from": "flow:internet",
+            "to": "motoreau-dns",
+            "via": "entry",
+            "label": "https://motoreau.com"
+          },
+          {
+            "n": "1b",
+            "path": "",
+            "from": "flow:internet",
+            "to": "photeau-dns",
+            "via": "entry",
+            "label": "https://thephoteauguy.com"
+          },
+          {
+            "n": "1c",
+            "path": "",
+            "from": "flow:internet",
+            "to": "rigual-dns",
+            "via": "entry",
+            "label": "https://rigual.us"
+          }
+        ],
+        "ends": [],
+        "source": "your infrastructure code"
+      }
+    },
+    {
+      "title": "architecture-src",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "Every resource",
+      "file": "diagram-all.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "full"
+    },
+    {
+      "title": "Export a 3-slide seamless Instagram carousel",
+      "file": "diagram-request-carousel-export.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "framefit-app",
+            "to": "framefit-vimage",
+            "via": "request",
+            "label": "loads high-res photo",
+            "say": "Resamples cleanly in 32-bit linear light using Lanczos5"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "framefit-vimage",
+            "to": "framefit-framing",
+            "via": "request",
+            "label": "adds EXIF mat & splits",
+            "say": "Applies gallery border and slices into seamless 4:5 carousel panels"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "framefit-framing",
+            "to": "framefit-metadata",
+            "via": "request",
+            "label": "scrubs private EXIF",
+            "say": "Strips GPS and camera serials while preserving artist copyright"
+          },
+          {
+            "n": "4",
+            "path": "",
+            "from": "framefit-metadata",
+            "to": "framefit-share",
+            "via": "request",
+            "label": "AirDrops to iPhone",
+            "say": "Delivers crisp slides straight to phone with zero cloud uploads"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "carousel-export"
+    },
+    {
+      "title": "Load a new volleyball season without an App Store release",
+      "file": "diagram-request-season-refresh.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "kokoro-app",
+            "to": "kokoro-config",
+            "via": "request",
+            "label": "GET remote config JSON",
+            "say": "Fetches active season pointers from the public GitHub config repo"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "kokoro-app",
+            "to": "kokoro-sheets",
+            "via": "request",
+            "label": "fetches tournament schedule",
+            "say": "Renders updated schedules and courts immediately for families"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "season-refresh"
+    },
+    {
+      "title": "Cull a shoot with a game controller",
+      "file": "diagram-request-cull-session.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "lrg-controller",
+            "to": "lrg-menubar",
+            "via": "request",
+            "label": "button press",
+            "say": "Native Apple GameController framework captures thumbstick and triggers"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "lrg-menubar",
+            "to": "lrg-accessibility",
+            "via": "request",
+            "label": "translates shortcut",
+            "say": "Maps controller inputs to pick, reject, star, and advance commands"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "lrg-accessibility",
+            "to": "lrg-lightroom",
+            "via": "request",
+            "label": "sends CGEvent",
+            "say": "Drives Adobe Lightroom Classic hands-free at full speed"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "cull-session"
+    },
+    {
+      "title": "A buyer browses a Motoreau vehicle listing",
+      "file": "diagram-request-browse-listing.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "motoreau-dns",
+            "to": "motoreau-pages",
+            "via": "request",
+            "label": "resolves motoreau.com",
+            "say": "Buyer opens a vehicle showcase URL"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "motoreau-pages",
+            "to": "motoreau-analytics",
+            "via": "request",
+            "label": "cookieless beacon",
+            "say": "Lightweight pageview metric recorded"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "motoreau-pages",
+            "to": "motoreau-inquiries",
+            "via": "request",
+            "label": "email inquiry",
+            "say": "Serious buyer reaches out for screening"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "browse-listing"
+    },
+    {
+      "title": "WillAIm cross-posts a listing to Facebook Marketplace",
+      "file": "diagram-request-marketplace-sync.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "motoreau-data",
+            "to": "motoreau-generator",
+            "via": "request",
+            "label": "builds static HTML",
+            "say": "Source JSON compiles into canonical page + embedded metadata"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "motoreau-generator",
+            "to": "motoreau-ci",
+            "via": "request",
+            "label": "runs 20 checks",
+            "say": "CI verifies HTML, JSON-LD, zero EXIF/GPS, and editorial rules"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "motoreau-ci",
+            "to": "motoreau-pages",
+            "via": "request",
+            "label": "publishes docs/",
+            "say": "Updated page goes live on GitHub Pages"
+          },
+          {
+            "n": "4",
+            "path": "",
+            "from": "motoreau-pages",
+            "to": "motoreau-willaim",
+            "via": "request",
+            "label": "reads JSON blocks",
+            "say": "Agent reads canonical JSON-LD and #motoreau-listing without scraping"
+          },
+          {
+            "n": "5",
+            "path": "",
+            "from": "motoreau-willaim",
+            "to": "motoreau-marketplace",
+            "via": "request",
+            "label": "drafts ad for approval",
+            "say": "Owner approves card before Marketplace publish"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "marketplace-sync"
+    },
+    {
+      "title": "A visitor explores the live architecture map",
+      "file": "diagram-request-explore-architecture.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "rigual-dns",
+            "to": "rigual-pages",
+            "via": "request",
+            "label": "visits rigual.us",
+            "say": "Visitor lands on Jon's engineering profile and projects grid"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "rigual-pages",
+            "to": "rigual-archsite",
+            "via": "request",
+            "label": "opens /architecture/",
+            "say": "Interactive Driftwood map displays every public project and data flow"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "explore-architecture"
+    },
+    {
+      "title": "Sort and tag a volleyball tournament folder locally",
+      "file": "diagram-request-sort-tournament.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "tagteam-app",
+            "to": "tagteam-vision",
+            "via": "request",
+            "label": "scans photo folder",
+            "say": "Hardware-decodes photos and runs local Apple Vision pose + torso OCR"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "tagteam-vision",
+            "to": "tagteam-colorfilter",
+            "via": "request",
+            "label": "filters opposing jerseys",
+            "say": "Isolates target team and libero jerseys in perceptual CIE Lab space"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "tagteam-colorfilter",
+            "to": "tagteam-burstsync",
+            "via": "request",
+            "label": "bridges burst frames",
+            "say": "Propagates confirmed jersey numbers across rapid burst captures"
+          },
+          {
+            "n": "4",
+            "path": "",
+            "from": "tagteam-burstsync",
+            "to": "tagteam-apfs",
+            "via": "request",
+            "label": "clones into jersey_XX/",
+            "say": "Keeps originals untouched with zero extra space for multi-player shots"
+          },
+          {
+            "n": "5",
+            "path": "",
+            "from": "tagteam-apfs",
+            "to": "tagteam-iptc",
+            "via": "request",
+            "label": "embeds #XX keywords",
+            "say": "Writes lossless IPTC/EXIF tags without re-encoding JPEG pixels"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "sort-tournament"
+    },
+    {
+      "title": "A local photographer requests a Sony E-Mount lens",
+      "file": "diagram-request-rent-lens.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "photeau-dns",
+            "to": "photeau-pages",
+            "via": "request",
+            "label": "opens /rentals/",
+            "say": "Visitor browses weekend and weekly local Sony E-Mount rates"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "photeau-pages",
+            "to": "photeau-rentals",
+            "via": "request",
+            "label": "sends dates",
+            "say": "Photographer emails dates for Eau Claire / Chippewa Falls pickup"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "rent-lens"
+    },
+    {
+      "title": "A photographer downloads FrameFit or TagTeam",
+      "file": "diagram-request-download-app.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "photeau-dns",
+            "to": "photeau-pages",
+            "via": "request",
+            "label": "opens /framefit/ or /tagteam/",
+            "say": "Visitor reviews features, screenshots, and install steps"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "photeau-pages",
+            "to": "photeau-releases",
+            "via": "request",
+            "label": "fetches Universal DMG",
+            "say": "Downloads open-source macOS 14+ DMG directly from GitHub Releases"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "download-app"
+    },
+    {
+      "title": "Friends play the same daily puzzle with zero server",
+      "file": "diagram-request-daily-puzzle.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "wordle-app",
+            "to": "wordle-seed",
+            "via": "request",
+            "label": "computes today's puzzle",
+            "say": "Deterministic date seed ensures every player gets the identical word offline"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "wordle-app",
+            "to": "wordle-store",
+            "via": "request",
+            "label": "saves streak locally",
+            "say": "Progress stays on-device with no accounts or backend servers"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "wordle-app",
+            "to": "wordle-share",
+            "via": "request",
+            "label": "shares score card",
+            "say": "Sends spoiler-free emoji grid directly via Messages"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "daily-puzzle"
+    }
+  ]
+}

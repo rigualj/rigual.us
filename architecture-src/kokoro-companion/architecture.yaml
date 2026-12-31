@@ -1,0 +1,42 @@
+version: 1
+name: kokoro-companion
+tags:
+  audience: iOS & Family Apps
+entities:
+  - id: kokoro-app
+    kind: compute
+    name: Kokoro Volleyball iOS App (SwiftUI)
+    group: Mobile Client
+    level: container
+  - id: kokoro-config
+    kind: cdn
+    name: Remote Config (kokoro-app-config)
+    group: Public Config
+    level: container
+  - id: kokoro-sheets
+    kind: database
+    name: Seasonal Tournament Schedules
+    group: Data Source
+    level: container
+edges:
+  - from: kokoro-app
+    to: kokoro-config
+    label: fetches seasonal IDs
+  - from: kokoro-config
+    to: kokoro-sheets
+    label: points to live season
+  - from: kokoro-app
+    to: kokoro-sheets
+    label: reads schedules
+flows:
+  - id: season-refresh
+    name: Load a new volleyball season without an App Store release
+    steps:
+      - from: kokoro-app
+        to: kokoro-config
+        label: GET remote config JSON
+        say: "Fetches active season pointers from the public GitHub config repo"
+      - from: kokoro-app
+        to: kokoro-sheets
+        label: fetches tournament schedule
+        say: "Renders updated schedules and courts immediately for families"

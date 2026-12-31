@@ -1,0 +1,51 @@
+version: 1
+name: wordlefriends
+tags:
+  audience: iOS & Family Apps
+entities:
+  - id: wordle-app
+    kind: compute
+    name: WordleFriends iOS App (SwiftUI)
+    group: On-Device
+    level: container
+  - id: wordle-seed
+    kind: function
+    name: Deterministic Daily Seed Engine
+    group: On-Device
+    level: container
+  - id: wordle-store
+    kind: database
+    name: Local Device Storage
+    group: On-Device
+    level: container
+  - id: wordle-share
+    kind: messaging
+    name: iOS Share Sheet / Messages
+    group: Social
+    level: container
+edges:
+  - from: wordle-app
+    to: wordle-seed
+    label: daily word index
+  - from: wordle-app
+    to: wordle-store
+    label: streaks & stats
+  - from: wordle-app
+    to: wordle-share
+    label: emoji result grid
+flows:
+  - id: daily-puzzle
+    name: Friends play the same daily puzzle with zero server
+    steps:
+      - from: wordle-app
+        to: wordle-seed
+        label: computes today's puzzle
+        say: "Deterministic date seed ensures every player gets the identical word offline"
+      - from: wordle-app
+        to: wordle-store
+        label: saves streak locally
+        say: "Progress stays on-device with no accounts or backend servers"
+      - from: wordle-app
+        to: wordle-share
+        label: shares score card
+        say: "Sends spoiler-free emoji grid directly via Messages"

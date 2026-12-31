@@ -1,0 +1,78 @@
+version: 1
+name: thephoteauguy
+tags:
+  audience: Web & Local Ventures
+entities:
+  - id: photeau-dns
+    kind: dns
+    name: GoDaddy DNS (thephoteauguy.com)
+    group: Edge
+    level: container
+    flow:
+      entry:
+        from: internet
+        note: https://thephoteauguy.com
+  - id: photeau-pages
+    kind: cdn
+    name: GitHub Pages (thephoteauguy.com)
+    group: Edge
+    level: container
+  - id: photeau-generator
+    kind: function
+    name: Static Builder (build.py + sips)
+    group: Publishing
+    level: container
+  - id: photeau-catalog
+    kind: storage
+    name: Sony E-Mount Catalog (gear.json)
+    group: Publishing
+    level: container
+  - id: photeau-releases
+    kind: storage
+    name: GitHub Releases (macOS DMGs)
+    group: App Distribution
+    level: container
+  - id: photeau-rentals
+    kind: email
+    name: Local Rental & 1:1 Shoot Inquiries
+    group: Inquiries
+    level: container
+edges:
+  - from: photeau-dns
+    to: photeau-pages
+    label: HTTPS
+  - from: photeau-catalog
+    to: photeau-generator
+    label: "lens specs & photos"
+  - from: photeau-generator
+    to: photeau-pages
+    label: "/, /rentals/, /framefit/, /tagteam/"
+  - from: photeau-pages
+    to: photeau-releases
+    label: DMG downloads
+  - from: photeau-pages
+    to: photeau-rentals
+    label: availability requests
+flows:
+  - id: rent-lens
+    name: A local photographer requests a Sony E-Mount lens
+    steps:
+      - from: photeau-dns
+        to: photeau-pages
+        label: opens /rentals/
+        say: "Visitor browses weekend and weekly local Sony E-Mount rates"
+      - from: photeau-pages
+        to: photeau-rentals
+        label: sends dates
+        say: "Photographer emails dates for Eau Claire / Chippewa Falls pickup"
+  - id: download-app
+    name: A photographer downloads FrameFit or TagTeam
+    steps:
+      - from: photeau-dns
+        to: photeau-pages
+        label: opens /framefit/ or /tagteam/
+        say: "Visitor reviews features, screenshots, and install steps"
+      - from: photeau-pages
+        to: photeau-releases
+        label: fetches Universal DMG
+        say: "Downloads open-source macOS 14+ DMG directly from GitHub Releases"

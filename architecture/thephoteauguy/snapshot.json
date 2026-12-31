@@ -1,0 +1,252 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "thephoteauguy",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-31T15:34:38.696Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:architecture.yaml",
+        "kind": "declarative",
+        "entities": 6,
+        "edges": 5
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "thephoteauguy",
+      "entities": [
+        {
+          "id": "photeau-catalog",
+          "kind": "storage",
+          "name": "Sony E-Mount Catalog (gear.json)",
+          "group": "Publishing",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-dns",
+          "kind": "dns",
+          "name": "GoDaddy DNS (thephoteauguy.com)",
+          "group": "Edge",
+          "source": "model:architecture.yaml",
+          "level": "container",
+          "flow": {
+            "entry": {
+              "from": "internet",
+              "note": "https://thephoteauguy.com"
+            }
+          }
+        },
+        {
+          "id": "photeau-generator",
+          "kind": "function",
+          "name": "Static Builder (build.py + sips)",
+          "group": "Publishing",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-pages",
+          "kind": "cdn",
+          "name": "GitHub Pages (thephoteauguy.com)",
+          "group": "Edge",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-releases",
+          "kind": "storage",
+          "name": "GitHub Releases (macOS DMGs)",
+          "group": "App Distribution",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "photeau-rentals",
+          "kind": "email",
+          "name": "Local Rental & 1:1 Shoot Inquiries",
+          "group": "Inquiries",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        }
+      ],
+      "edges": [
+        {
+          "from": "photeau-catalog",
+          "to": "photeau-generator",
+          "kind": "depends-on",
+          "label": "lens specs & photos"
+        },
+        {
+          "from": "photeau-dns",
+          "to": "photeau-pages",
+          "kind": "depends-on",
+          "label": "HTTPS"
+        },
+        {
+          "from": "photeau-generator",
+          "to": "photeau-pages",
+          "kind": "depends-on",
+          "label": "/, /rentals/, /framefit/, /tagteam/"
+        },
+        {
+          "from": "photeau-pages",
+          "to": "photeau-releases",
+          "kind": "depends-on",
+          "label": "DMG downloads"
+        },
+        {
+          "from": "photeau-pages",
+          "to": "photeau-rentals",
+          "kind": "depends-on",
+          "label": "availability requests"
+        }
+      ],
+      "views": [],
+      "flows": [
+        {
+          "id": "rent-lens",
+          "name": "A local photographer requests a Sony E-Mount lens",
+          "steps": [
+            {
+              "from": "photeau-dns",
+              "to": "photeau-pages",
+              "label": "opens /rentals/",
+              "say": "Visitor browses weekend and weekly local Sony E-Mount rates"
+            },
+            {
+              "from": "photeau-pages",
+              "to": "photeau-rentals",
+              "label": "sends dates",
+              "say": "Photographer emails dates for Eau Claire / Chippewa Falls pickup"
+            }
+          ]
+        },
+        {
+          "id": "download-app",
+          "name": "A photographer downloads FrameFit or TagTeam",
+          "steps": [
+            {
+              "from": "photeau-dns",
+              "to": "photeau-pages",
+              "label": "opens /framefit/ or /tagteam/",
+              "say": "Visitor reviews features, screenshots, and install steps"
+            },
+            {
+              "from": "photeau-pages",
+              "to": "photeau-releases",
+              "label": "fetches Universal DMG",
+              "say": "Downloads open-source macOS 14+ DMG directly from GitHub Releases"
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "diagrams": [
+    {
+      "title": "Request flow",
+      "file": "diagram-flow.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "flow:internet",
+            "to": "photeau-dns",
+            "via": "entry",
+            "label": "https://thephoteauguy.com"
+          }
+        ],
+        "ends": [],
+        "source": "your infrastructure code"
+      }
+    },
+    {
+      "title": "thephoteauguy",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "A local photographer requests a Sony E-Mount lens",
+      "file": "diagram-request-rent-lens.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "photeau-dns",
+            "to": "photeau-pages",
+            "via": "request",
+            "label": "opens /rentals/",
+            "say": "Visitor browses weekend and weekly local Sony E-Mount rates"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "photeau-pages",
+            "to": "photeau-rentals",
+            "via": "request",
+            "label": "sends dates",
+            "say": "Photographer emails dates for Eau Claire / Chippewa Falls pickup"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "rent-lens"
+    },
+    {
+      "title": "A photographer downloads FrameFit or TagTeam",
+      "file": "diagram-request-download-app.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "photeau-dns",
+            "to": "photeau-pages",
+            "via": "request",
+            "label": "opens /framefit/ or /tagteam/",
+            "say": "Visitor reviews features, screenshots, and install steps"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "photeau-pages",
+            "to": "photeau-releases",
+            "via": "request",
+            "label": "fetches Universal DMG",
+            "say": "Downloads open-source macOS 14+ DMG directly from GitHub Releases"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "download-app"
+    }
+  ]
+}

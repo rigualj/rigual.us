@@ -1,0 +1,191 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "framefit",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-31T15:34:38.696Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:architecture.yaml",
+        "kind": "declarative",
+        "entities": 5,
+        "edges": 4
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "framefit",
+      "entities": [
+        {
+          "id": "framefit-app",
+          "kind": "compute",
+          "name": "FrameFit macOS App & CLI (Swift)",
+          "group": "Local Desktop",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "framefit-framing",
+          "kind": "function",
+          "name": "CoreGraphics Mats & Carousel Splitter",
+          "group": "Local Image Pipeline",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "framefit-metadata",
+          "kind": "firewall",
+          "name": "ImageIO EXIF/GPS Privacy Stripper",
+          "group": "Local Image Pipeline",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "framefit-share",
+          "kind": "service",
+          "name": "Apple Photos & AirDrop Export",
+          "group": "Output",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "framefit-vimage",
+          "kind": "function",
+          "name": "Accelerate / vImage Lanczos5 Engine",
+          "group": "Local Image Pipeline",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        }
+      ],
+      "edges": [
+        {
+          "from": "framefit-app",
+          "to": "framefit-vimage",
+          "kind": "depends-on",
+          "label": "linear-light resize"
+        },
+        {
+          "from": "framefit-framing",
+          "to": "framefit-metadata",
+          "kind": "depends-on",
+          "label": "strip GPS, keep copyright"
+        },
+        {
+          "from": "framefit-metadata",
+          "to": "framefit-share",
+          "kind": "depends-on",
+          "label": "save or AirDrop"
+        },
+        {
+          "from": "framefit-vimage",
+          "to": "framefit-framing",
+          "kind": "depends-on",
+          "label": "aspect presets & splits"
+        }
+      ],
+      "views": [],
+      "flows": [
+        {
+          "id": "carousel-export",
+          "name": "Export a 3-slide seamless Instagram carousel",
+          "steps": [
+            {
+              "from": "framefit-app",
+              "to": "framefit-vimage",
+              "label": "loads high-res photo",
+              "say": "Resamples cleanly in 32-bit linear light using Lanczos5"
+            },
+            {
+              "from": "framefit-vimage",
+              "to": "framefit-framing",
+              "label": "adds EXIF mat & splits",
+              "say": "Applies gallery border and slices into seamless 4:5 carousel panels"
+            },
+            {
+              "from": "framefit-framing",
+              "to": "framefit-metadata",
+              "label": "scrubs private EXIF",
+              "say": "Strips GPS and camera serials while preserving artist copyright"
+            },
+            {
+              "from": "framefit-metadata",
+              "to": "framefit-share",
+              "label": "AirDrops to iPhone",
+              "say": "Delivers crisp slides straight to phone with zero cloud uploads"
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "diagrams": [
+    {
+      "title": "framefit",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "Export a 3-slide seamless Instagram carousel",
+      "file": "diagram-request-carousel-export.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "framefit-app",
+            "to": "framefit-vimage",
+            "via": "request",
+            "label": "loads high-res photo",
+            "say": "Resamples cleanly in 32-bit linear light using Lanczos5"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "framefit-vimage",
+            "to": "framefit-framing",
+            "via": "request",
+            "label": "adds EXIF mat & splits",
+            "say": "Applies gallery border and slices into seamless 4:5 carousel panels"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "framefit-framing",
+            "to": "framefit-metadata",
+            "via": "request",
+            "label": "scrubs private EXIF",
+            "say": "Strips GPS and camera serials while preserving artist copyright"
+          },
+          {
+            "n": "4",
+            "path": "",
+            "from": "framefit-metadata",
+            "to": "framefit-share",
+            "via": "request",
+            "label": "AirDrops to iPhone",
+            "say": "Delivers crisp slides straight to phone with zero cloud uploads"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "carousel-export"
+    }
+  ]
+}

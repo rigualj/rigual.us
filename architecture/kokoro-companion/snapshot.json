@@ -1,0 +1,139 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "kokoro-companion",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-31T15:34:38.696Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:architecture.yaml",
+        "kind": "declarative",
+        "entities": 3,
+        "edges": 3
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "kokoro-companion",
+      "entities": [
+        {
+          "id": "kokoro-app",
+          "kind": "compute",
+          "name": "Kokoro Volleyball iOS App (SwiftUI)",
+          "group": "Mobile Client",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "kokoro-config",
+          "kind": "cdn",
+          "name": "Remote Config (kokoro-app-config)",
+          "group": "Public Config",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "kokoro-sheets",
+          "kind": "database",
+          "name": "Seasonal Tournament Schedules",
+          "group": "Data Source",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        }
+      ],
+      "edges": [
+        {
+          "from": "kokoro-app",
+          "to": "kokoro-config",
+          "kind": "depends-on",
+          "label": "fetches seasonal IDs"
+        },
+        {
+          "from": "kokoro-app",
+          "to": "kokoro-sheets",
+          "kind": "depends-on",
+          "label": "reads schedules"
+        },
+        {
+          "from": "kokoro-config",
+          "to": "kokoro-sheets",
+          "kind": "depends-on",
+          "label": "points to live season"
+        }
+      ],
+      "views": [],
+      "flows": [
+        {
+          "id": "season-refresh",
+          "name": "Load a new volleyball season without an App Store release",
+          "steps": [
+            {
+              "from": "kokoro-app",
+              "to": "kokoro-config",
+              "label": "GET remote config JSON",
+              "say": "Fetches active season pointers from the public GitHub config repo"
+            },
+            {
+              "from": "kokoro-app",
+              "to": "kokoro-sheets",
+              "label": "fetches tournament schedule",
+              "say": "Renders updated schedules and courts immediately for families"
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "diagrams": [
+    {
+      "title": "kokoro-companion",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "Load a new volleyball season without an App Store release",
+      "file": "diagram-request-season-refresh.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "kokoro-app",
+            "to": "kokoro-config",
+            "via": "request",
+            "label": "GET remote config JSON",
+            "say": "Fetches active season pointers from the public GitHub config repo"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "kokoro-app",
+            "to": "kokoro-sheets",
+            "via": "request",
+            "label": "fetches tournament schedule",
+            "say": "Renders updated schedules and courts immediately for families"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "season-refresh"
+    }
+  ]
+}

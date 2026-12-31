@@ -1,0 +1,75 @@
+version: 1
+name: tagteam
+tags:
+  audience: macOS Photography Tools
+entities:
+  - id: tagteam-app
+    kind: compute
+    name: TagTeam Darkroom App & CLI (Swift)
+    group: Local Desktop
+    level: container
+  - id: tagteam-vision
+    kind: function
+    name: Apple Vision Body-Pose & Jersey OCR
+    group: Detection Pipeline
+    level: container
+  - id: tagteam-colorfilter
+    kind: function
+    name: CIE Lab Team & Libero Color Filter
+    group: Detection Pipeline
+    level: container
+  - id: tagteam-burstsync
+    kind: function
+    name: EXIF Burst Sequence Sync
+    group: Detection Pipeline
+    level: container
+  - id: tagteam-apfs
+    kind: storage
+    name: Safe APFS Clone Folder Sorter
+    group: Non-Destructive Output
+    level: container
+  - id: tagteam-iptc
+    kind: storage
+    name: Lossless IPTC/EXIF & XMP Writer
+    group: Non-Destructive Output
+    level: container
+edges:
+  - from: tagteam-app
+    to: tagteam-vision
+    label: ~0.35s/photo local scan
+  - from: tagteam-vision
+    to: tagteam-colorfilter
+    label: up to 6 jersey colors
+  - from: tagteam-colorfilter
+    to: tagteam-burstsync
+    label: timestamp & torso overlap
+  - from: tagteam-burstsync
+    to: tagteam-apfs
+    label: jersey_XX/ folders
+  - from: tagteam-apfs
+    to: tagteam-iptc
+    label: lossless keywords
+flows:
+  - id: sort-tournament
+    name: Sort and tag a volleyball tournament folder locally
+    steps:
+      - from: tagteam-app
+        to: tagteam-vision
+        label: scans photo folder
+        say: "Hardware-decodes photos and runs local Apple Vision pose + torso OCR"
+      - from: tagteam-vision
+        to: tagteam-colorfilter
+        label: filters opposing jerseys
+        say: "Isolates target team and libero jerseys in perceptual CIE Lab space"
+      - from: tagteam-colorfilter
+        to: tagteam-burstsync
+        label: bridges burst frames
+        say: "Propagates confirmed jersey numbers across rapid burst captures"
+      - from: tagteam-burstsync
+        to: tagteam-apfs
+        label: clones into jersey_XX/
+        say: "Keeps originals untouched with zero extra space for multi-player shots"
+      - from: tagteam-apfs
+        to: tagteam-iptc
+        label: "embeds #XX keywords"
+        say: "Writes lossless IPTC/EXIF tags without re-encoding JPEG pixels"

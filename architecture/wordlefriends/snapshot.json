@@ -1,0 +1,162 @@
+{
+  "snapshot": 1,
+  "subject": {
+    "app": "wordlefriends",
+    "environment": "site"
+  },
+  "observation": {
+    "observation": 1,
+    "observedAt": "2026-12-31T15:34:38.696Z",
+    "origin": {},
+    "sources": [
+      {
+        "provider": "model:architecture.yaml",
+        "kind": "declarative",
+        "entities": 4,
+        "edges": 3
+      }
+    ],
+    "model": {
+      "version": 1,
+      "name": "wordlefriends",
+      "entities": [
+        {
+          "id": "wordle-app",
+          "kind": "compute",
+          "name": "WordleFriends iOS App (SwiftUI)",
+          "group": "On-Device",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "wordle-seed",
+          "kind": "function",
+          "name": "Deterministic Daily Seed Engine",
+          "group": "On-Device",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "wordle-share",
+          "kind": "messaging",
+          "name": "iOS Share Sheet / Messages",
+          "group": "Social",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        },
+        {
+          "id": "wordle-store",
+          "kind": "database",
+          "name": "Local Device Storage",
+          "group": "On-Device",
+          "source": "model:architecture.yaml",
+          "level": "container"
+        }
+      ],
+      "edges": [
+        {
+          "from": "wordle-app",
+          "to": "wordle-seed",
+          "kind": "depends-on",
+          "label": "daily word index"
+        },
+        {
+          "from": "wordle-app",
+          "to": "wordle-share",
+          "kind": "depends-on",
+          "label": "emoji result grid"
+        },
+        {
+          "from": "wordle-app",
+          "to": "wordle-store",
+          "kind": "depends-on",
+          "label": "streaks & stats"
+        }
+      ],
+      "views": [],
+      "flows": [
+        {
+          "id": "daily-puzzle",
+          "name": "Friends play the same daily puzzle with zero server",
+          "steps": [
+            {
+              "from": "wordle-app",
+              "to": "wordle-seed",
+              "label": "computes today's puzzle",
+              "say": "Deterministic date seed ensures every player gets the identical word offline"
+            },
+            {
+              "from": "wordle-app",
+              "to": "wordle-store",
+              "label": "saves streak locally",
+              "say": "Progress stays on-device with no accounts or backend servers"
+            },
+            {
+              "from": "wordle-app",
+              "to": "wordle-share",
+              "label": "shares score card",
+              "say": "Sends spoiler-free emoji grid directly via Messages"
+            }
+          ]
+        }
+      ],
+      "ignore": {
+        "entities": [],
+        "kinds": [],
+        "edges": []
+      },
+      "aliases": {},
+      "coverage": []
+    }
+  },
+  "diagrams": [
+    {
+      "title": "wordlefriends",
+      "file": "diagram.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "overview"
+    },
+    {
+      "title": "Friends play the same daily puzzle with zero server",
+      "file": "diagram-request-daily-puzzle.svg",
+      "renderer": "graphviz",
+      "via": "bundled @hpcc-js/wasm-graphviz",
+      "detail": "flow",
+      "flow": {
+        "steps": [
+          {
+            "n": "1",
+            "path": "",
+            "from": "wordle-app",
+            "to": "wordle-seed",
+            "via": "request",
+            "label": "computes today's puzzle",
+            "say": "Deterministic date seed ensures every player gets the identical word offline"
+          },
+          {
+            "n": "2",
+            "path": "",
+            "from": "wordle-app",
+            "to": "wordle-store",
+            "via": "request",
+            "label": "saves streak locally",
+            "say": "Progress stays on-device with no accounts or backend servers"
+          },
+          {
+            "n": "3",
+            "path": "",
+            "from": "wordle-app",
+            "to": "wordle-share",
+            "via": "request",
+            "label": "shares score card",
+            "say": "Sends spoiler-free emoji grid directly via Messages"
+          }
+        ],
+        "ends": [],
+        "source": "architecture.yaml"
+      },
+      "request": "daily-puzzle"
+    }
+  ]
+}
